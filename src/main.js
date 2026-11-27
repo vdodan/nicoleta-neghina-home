@@ -25,9 +25,10 @@ function nnInit(){
   }
 
   function mobile(){ return window.innerWidth<768; }
+  function stacked(){ return window.innerWidth<1024; } /* hero: photo above copy, not pinned */
 
   function layout(){
-    var b=svg.getBoundingClientRect(), W=b.width, H=b.height, mob=mobile();
+    var b=svg.getBoundingClientRect(), W=b.width, H=b.height, mob=stacked();
     var m=Math.min(Math.max(20,window.innerWidth*0.06),96);
     svg.setAttribute('viewBox','0 0 '+W.toFixed(0)+' '+H.toFixed(0));
     var ib=img.getBoundingClientRect(), pb=photoBox(ib.width,ib.height), dx=ib.left-b.left, dy=ib.top-b.top;
@@ -63,7 +64,8 @@ function nnInit(){
       d+=(k?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
     }
     path.setAttribute('d',d);
-    if(LINK) LINK.setAttribute('stroke-dashoffset',(1-ease((p-0.8)/0.2)).toFixed(3));
+    /* the link draws in once the line is nearly straight; stacked layouts reach that earlier */
+    if(LINK){ var a0=stacked()?0.45:0.8, a1=stacked()?0.75:1; LINK.setAttribute('stroke-dashoffset',(1-ease((p-a0)/(a1-a0))).toFixed(3)); }
   }
 
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -71,7 +73,7 @@ function nnInit(){
   function onScroll(){
     var r=hero.getBoundingClientRect();
     /* desktop: the pinned run; mobile: while the photo scrolls away */
-    var span=mobile()?media.offsetHeight*0.8:hero.offsetHeight-window.innerHeight;
+    var span=stacked()?media.offsetHeight*0.8:hero.offsetHeight-window.innerHeight;
     var p=reduce?0:Math.min(1,Math.max(0,-r.top/Math.max(1,span)));
     draw(p);
     extras();
@@ -108,7 +110,7 @@ function nnInit(){
     var o=over.getBoundingClientRect(), mob=mobile(), vw=window.innerWidth;
     var m=Math.min(Math.max(20,vw*0.06),96), tx=m/2;
     function Y(r){ return r-o.top; }
-    var hb=mob?svg.getBoundingClientRect().bottom:hero.getBoundingClientRect().bottom;
+    var hb=stacked()?svg.getBoundingClientRect().bottom:hero.getBoundingClientRect().bottom;
     var book=document.querySelector('.nn-book .nn-h2'), lastT=[].slice.call(document.querySelectorAll('.nn-testi__item')).pop();
     var endY, endX;
     if(book){

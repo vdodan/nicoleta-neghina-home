@@ -1,0 +1,179 @@
+/* Squarespace: edge to edge, and let sticky work */
+.page-section:has(.nn), .page-section:has(.nn) .content-wrapper{padding:0!important}
+.page-section:has(.nn) .content, .page-section:has(.nn) .fluid-engine{max-width:none!important;width:100%!important}
+.page-section:has(.nn) .sqs-block, .page-section:has(.nn) .sqs-block-content{padding:0!important}
+.page-section:has(.nn), .page-section:has(.nn) .content-wrapper, .page-section:has(.nn) .content, .page-section:has(.nn) .fluid-engine,
+.page-section:has(.nn) .fe-block, .page-section:has(.nn) .sqs-block, .page-section:has(.nn) .sqs-block-content{overflow:visible!important}
+body:has(.nn){overflow-x:clip}
+/* Fluid Engine keeps the editor-drawn block height; let our sections size to their content (fixes the white bar under block B) */
+.page-section:has(.nn) .fluid-engine{display:block!important; height:auto!important; min-height:0!important}
+.page-section:has(.nn) .fe-block{height:auto!important}
+.page-section:has(.nn) .section-background{background:transparent!important}
+
+.nn{
+  --burg:#671C29; --burg-dk:#4E1520; --mustard:#EDB255; --coral:#D25E4C; --peach:#F8DDCE; --cream:#FBF3EC; --ink:#222; --paper:#fff;
+  --m:clamp(20px,6vw,96px); --g:24px; --max:1320px;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px; --s8:144px; --s9:192px;
+  --display:'Abril Fatface',Georgia,serif; --text:'Open Sans',system-ui,sans-serif;
+  position:relative; width:100vw; left:50%; margin-left:-50vw;
+  font-family:var(--text); font-size:17px; line-height:28px; color:var(--ink); -webkit-font-smoothing:antialiased;
+}
+.nn *, .nn *::before, .nn *::after{box-sizing:border-box}
+.nn :where(h1,h2,h3,p,ol,ul,li,figure,blockquote){margin:0;padding:0}
+.nn :where(ol,ul){list-style:none}
+.nn :where(img){display:block;max-width:100%;height:auto}
+.nn :where(a){color:inherit}
+/* her theme colours headings directly; give colour back to our sections */
+.nn :where(h1,h2,h3,h4){color:inherit}
+
+.nn-wrap{max-width:calc(var(--max) + 2*var(--m)); margin:0 auto; padding:0 var(--m);
+  display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--g)}
+.nn-wrap > *{grid-column:1/-1}
+
+/* type: Abril for two moments only (hero H1, the quote) */
+.nn-h1{font-family:var(--display); font-weight:400; font-size:clamp(36px,3.5vw,56px); line-height:1.1}
+.nn-h2{font-weight:700; font-size:clamp(28px,2.7vw,40px); line-height:1.2; letter-spacing:-.01em}
+.nn-lead{font-size:21px; line-height:32px}
+.nn-small{font-size:14px; line-height:24px}
+.nn-label{font-size:12px; line-height:16px; letter-spacing:.14em; text-transform:uppercase; font-weight:600}
+.nn-link{font-weight:600; text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:1px}
+.nn-link:hover{text-decoration-thickness:2px}
+
+/* 1 · HERO: her portrait on the crimson backdrop; the tangle above her head unwinds into one line while the hero is pinned */
+.nn-hero{position:relative; height:220svh; background:var(--hero-bg); color:#fff; --hero-bg:#4a0216}
+.nn-hero__pin{position:sticky; top:0; height:100svh; overflow:hidden; display:flex; align-items:center}
+.nn-hero__media{position:absolute; top:0; bottom:0; left:-11vw; right:0}
+/* the photo stops short of the copy column and fades into its own dark backdrop, at any screen ratio */
+.nn-hero__media img{width:70%!important; height:100%!important; max-width:none; object-fit:cover; object-position:0% 30%; -webkit-mask-image:linear-gradient(to right,#000 58%,transparent 96%); mask-image:linear-gradient(to right,#000 58%,transparent 96%)}
+.nn-hero__svg{position:absolute; inset:0; width:100%; height:100%}
+.nn-hero__svg path{fill:none; stroke:var(--coral); stroke-width:4; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke}
+.nn-hero .nn-wrap{position:relative; width:100%; padding-top:clamp(64px,8svh,120px)}
+.nn-hero__copy{grid-column:8/-1}
+.nn-hero .nn-h1{font-size:clamp(32px,2.9vw,48px)}
+.nn-hero__sub{margin-top:var(--s3); max-width:34em; font-size:19px; line-height:30px; color:rgba(255,255,255,.88)}
+.nn-hero__ends{position:absolute; left:var(--m); right:var(--m); bottom:calc(8svh - 8px); display:flex; justify-content:space-between; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.7); pointer-events:none}
+.nn-hero__ends span{padding:0 var(--s2)}
+.nn-hero__ends span:first-child{padding-left:0} .nn-hero__ends span:last-child{padding-right:0}
+
+/* the straight line that carries the page */
+.nn-line{position:absolute; left:calc(var(--m)/2); top:0; width:3px; height:100%; background:var(--coral); transform-origin:top; transform:scaleY(var(--p,0)); border-radius:2px}
+
+/* 2 · NODURILE */
+.nn-knots{position:relative; background:var(--cream); color:var(--burg); padding:var(--s8) 0 0}
+.nn-knots__head{grid-column:1/6}
+.nn-knots__list{grid-column:6/-1; counter-reset:k}
+.nn-knots__list li{display:grid; grid-template-columns:64px 1fr; padding:var(--s3) 0; border-top:1px solid rgba(103,28,41,.2); font-size:21px; line-height:32px; color:var(--ink)}
+.nn-knots__list li:last-child{border-bottom:1px solid rgba(103,28,41,.2)}
+.nn-knots__list li::before{counter-increment:k; content:counter(k,decimal-leading-zero); font-weight:700; font-size:14px; color:var(--coral); padding-top:2px}
+.nn-closer{margin-top:var(--s8); background:#222 url(https://images.squarespace-cdn.com/content/v1/628f1bb9d8d7d806d63d66e2/8d3022d4-c1fb-4989-b96d-23577c8364b9/SpaghettiBrainWide_WhiteContinuation.jpg?format=2500w) left bottom/auto 100% no-repeat; color:#fff; min-height:72svh; display:flex; align-items:center}
+.nn-closer p{grid-column:6/-1; font-size:clamp(24px,2.3vw,34px); line-height:1.35; font-weight:600}
+.nn-answer{padding:var(--s8) 0}
+.nn-answer .nn-h2{grid-column:1/10}
+.nn-answer__grid{margin-top:var(--s6); display:grid; grid-template-columns:repeat(4,1fr); column-gap:var(--g)}
+.nn-answer__grid h3{font-size:17px; line-height:28px; font-weight:700; color:var(--burg)}
+.nn-answer__grid p{margin-top:var(--s1); font-size:15px; line-height:24px; color:var(--ink)}
+
+/* 3 · SERVICII: full-width rows, not equal cards */
+.nn-serv{background:var(--burg); color:#fff; padding:var(--s8) 0}
+.nn-serv .nn-label{color:var(--mustard); margin-bottom:var(--s5)}
+.nn-row{display:grid; grid-template-columns:5fr 5fr 2fr; column-gap:var(--g); align-items:baseline; padding:var(--s5) 0; border-top:1px solid rgba(255,255,255,.2)}
+.nn-row h3{font-weight:700; font-size:clamp(24px,2.2vw,32px); line-height:1.2}
+.nn-row p{color:rgba(255,255,255,.8)}
+.nn-row .nn-meta{display:block; margin-top:var(--s1); font-size:14px; line-height:24px; color:var(--mustard)}
+.nn-row .nn-link{justify-self:end; white-space:nowrap}
+.nn-row--solo{border-bottom:1px solid rgba(255,255,255,.2)}
+.nn-row--solo h3{font-size:17px; line-height:28px}
+.nn-row--solo p{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s4)}
+
+/* 4 · DESPRE */
+.nn-about{background:var(--ink); color:#fff}
+.nn-about__grid{display:grid; grid-template-columns:6fr 6fr}
+.nn-about__img{min-height:100svh; background:#222 url(https://images.squarespace-cdn.com/content/v1/628f1bb9d8d7d806d63d66e2/c00a60f6-74b5-4f8d-92bb-db7ec0569896/_DSC6361_redo.jpg?format=2500w) center 20%/cover; position:sticky; top:0; align-self:start; height:100svh}
+.nn-about__copy{padding:var(--s9) var(--m) var(--s8) var(--s7); max-width:780px}
+.nn-about__copy .nn-label{color:var(--mustard)}
+.nn-about__copy .nn-h2{margin-top:var(--s3)}
+.nn-about__copy .nn-h2 span{color:var(--mustard)}
+.nn-about__copy > p{margin-top:var(--s3); color:rgba(255,255,255,.82)}
+.nn-about__copy > p.nn-lead{margin-top:var(--s5); color:#fff}
+.nn-about__cur{margin-top:var(--s6); padding-top:var(--s4); border-top:1px solid rgba(255,255,255,.2)}
+.nn-about__cur p{font-weight:700; font-size:21px; line-height:32px}
+.nn-about__cur p + p{font-weight:400; color:var(--mustard)}
+.nn-proof{margin-top:var(--s6)}
+.nn-proof__stats{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s4); font-size:14px; line-height:24px; color:rgba(255,255,255,.7)}
+.nn-proof__stats b{color:#fff; font-size:17px}
+/* her original files, at their own colours */
+.nn-proof__logos{margin-top:var(--s5); display:flex; flex-wrap:wrap; align-items:center; gap:var(--s3) var(--s5)}
+.nn-proof__logos img{height:64px; width:auto}
+.nn-proof__logos img.is-wide{height:34px}
+.nn-proof__badges{margin-top:var(--s5); width:100%; max-width:620px}
+.nn-proof__emcc{margin-top:var(--s3); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-around; gap:var(--s3); max-width:620px; background:rgba(255,255,255,.92); border-radius:12px; padding:var(--s2) var(--s3)}
+.nn-proof__emcc img{height:120px; width:auto}
+
+/* the quote: the second Abril moment */
+.nn-quote{background:var(--mustard); color:var(--burg); padding:var(--s9) 0}
+.nn-quote blockquote{grid-column:2/12; font-family:var(--display); font-size:clamp(40px,5.6vw,88px); line-height:1.08}
+.nn-quote em{font-style:normal; color:var(--burg-dk); text-decoration:underline; text-decoration-color:var(--coral); text-decoration-thickness:.08em; text-underline-offset:.1em}
+
+/* 5 · TESTIMONIALE (asymmetric) */
+.nn-testi{position:relative; background:var(--cream); padding:var(--s8) 0 var(--s7)}
+.nn-testi__big{grid-column:1/8}
+.nn-testi__side{grid-column:9/-1; display:flex; flex-direction:column; gap:var(--s6)}
+.nn-q p{color:var(--ink)}
+.nn-q p + p{margin-top:var(--s2)}
+.nn-testi__big p:first-child{font-size:21px; line-height:32px}
+.nn-q footer{margin-top:var(--s3); font-weight:700; color:var(--burg)}
+.nn .nn-q footer span{display:block; font-weight:400; font-size:14px; line-height:24px; color:var(--ink); opacity:.7}
+.nn-testi__more{margin-top:var(--s6)}
+
+/* block B: the line arrives */
+.nn-book{position:relative; background:var(--cream); padding:0 0 var(--s8)}
+.nn-book .nn-h2{grid-column:1/9; color:var(--burg); font-size:clamp(32px,3.4vw,52px)}
+.nn-book__cal{margin-top:var(--s5); border-radius:24px; overflow:hidden; background:#fff}
+.nn-book .nn-line{height:var(--s8); top:calc(-1*var(--s7))}
+.nn-book .nn-line::after{content:""; position:absolute; left:50%; bottom:-6px; width:12px; height:12px; margin-left:-6px; border-radius:50%; background:var(--coral)}
+
+/* tablet + mobile */
+@media (max-width:1023px){
+  .nn-answer__grid{grid-template-columns:1fr 1fr; row-gap:var(--s5)}
+  .nn-about__copy{padding:var(--s8) var(--m) var(--s8) var(--s5)}
+}
+@media (max-width:767px){
+  .nn{--g:16px; font-size:16px; line-height:24px}
+  .nn-wrap{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .nn-wrap > *, .nn-hero__copy, .nn-knots__head, .nn-knots__list, .nn-closer p, .nn-answer .nn-h2, .nn-quote blockquote, .nn-testi__big, .nn-testi__side, .nn-book .nn-h2{grid-column:1/-1}
+  .nn-hero{height:auto; --hero-bg:#5a0820}
+  .nn-hero__pin{position:relative; height:auto; display:block; padding:0 0 var(--s7)}
+  .nn-hero__media{position:relative; left:0; height:132vw}
+  .nn-hero__media img{width:100%!important; object-position:28% 0%; -webkit-mask-image:none; mask-image:none}
+  .nn-hero__media::after{content:""; position:absolute; left:0; right:0; bottom:0; height:30%; background:linear-gradient(transparent,var(--hero-bg)); pointer-events:none}
+  .nn-hero__svg{z-index:1}
+  .nn-hero .nn-wrap{padding-top:var(--s3)}
+  .nn-proof__emcc img{height:88px}
+  .nn-hero__ends{display:none}
+  .nn-knots{padding-top:var(--s7)}
+  .nn-knots__list{margin-top:var(--s5)}
+  .nn-knots__list li{grid-template-columns:44px 1fr; font-size:18px; line-height:28px}
+  .nn-closer{margin-top:var(--s7); min-height:auto; padding:56vw 0 var(--s6); background-size:100% auto; background-position:left top}
+  .nn-answer{padding:var(--s7) 0}
+  .nn-answer__grid{grid-template-columns:1fr}
+  .nn-serv{padding:var(--s7) 0}
+  .nn-row{grid-template-columns:1fr; row-gap:var(--s2); padding:var(--s4) 0}
+  .nn-row .nn-link{justify-self:start}
+  .nn-about__grid{grid-template-columns:1fr}
+  .nn-about__img{position:relative; min-height:0; height:110vw}
+  .nn-about__copy{padding:var(--s7) var(--m)}
+  .nn-quote{padding:var(--s8) 0}
+  .nn-testi__side{margin-top:var(--s6)}
+}
+@media (prefers-reduced-motion:reduce){ .nn-hero{height:100svh} .nn *{transition:none!important} }
+
+/* preview only: grey wireframe on visible grid guides */
+.nn[data-wire] .nn-hero, .nn[data-wire] .nn-serv, .nn[data-wire] .nn-about{background:#d6d6d6!important; color:#222!important}
+.nn[data-wire] .nn-knots, .nn[data-wire] .nn-testi, .nn[data-wire] .nn-book{background:#efefef!important}
+.nn[data-wire] .nn-quote{background:#c8c8c8!important; color:#222!important}
+.nn[data-wire] *{color:#222!important}
+.nn[data-wire] .nn-closer, .nn[data-wire] .nn-about__img{background-color:#bbb!important; background-blend-mode:luminosity}
+.nn[data-wire] .nn-hero__svg path{stroke:#555!important}
+.nn[data-wire] .nn-line, .nn[data-wire] .nn-book .nn-line::after{background:#555!important}
+.nn[data-wire] img{filter:grayscale(1)!important}
+.nn[data-wire] .nn-wrap{background-image:repeating-linear-gradient(90deg,rgba(220,40,40,.07) 0 calc((100% - 11*var(--g))/12),transparent 0 calc((100% - 11*var(--g))/12 + var(--g))); background-clip:content-box; background-origin:content-box}

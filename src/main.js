@@ -49,7 +49,7 @@ function nnInit(){
     T=U.map(function(u){ return [cx+u[0]*s, cy+u[1]*s]; });
     L=[]; for(var k=0;k<N;k++) L.push([x0+(x1-x0)*k/(N-1), y]);
     /* the link: from the line's left end, under the SPAGHETTI BRAIN label, to the page thread in the left margin */
-    if(!LINK){ LINK=document.createElementNS('http://www.w3.org/2000/svg','path'); LINK.setAttribute('pathLength','1'); LINK.setAttribute('stroke-dasharray','1'); LINK.style.strokeWidth=mob?'2px':'3px'; svg.appendChild(LINK); }
+    if(!LINK){ LINK=document.createElementNS('http://www.w3.org/2000/svg','path'); LINK.setAttribute('pathLength','1'); LINK.setAttribute('stroke-dasharray','1'); LINK.style.strokeWidth='3px'; svg.appendChild(LINK); }
     var mxp=Math.min(Math.max(20,window.innerWidth*0.06),96)/2-b.left, yh=y+(H-y)*0.5, rr=Math.min(14,(H-y)*0.25,Math.abs(x0-mxp)/2);
     LINK.setAttribute('d','M'+x0.toFixed(1)+' '+y.toFixed(1)+'Q'+x0.toFixed(1)+' '+yh.toFixed(1)+' '+(x0-rr).toFixed(1)+' '+yh.toFixed(1)+'L'+(mxp+rr).toFixed(1)+' '+yh.toFixed(1)+'Q'+mxp.toFixed(1)+' '+yh.toFixed(1)+' '+mxp.toFixed(1)+' '+(yh+rr).toFixed(1)+'L'+mxp.toFixed(1)+' '+H.toFixed(1));
   }
@@ -98,7 +98,7 @@ function nnInit(){
   var tg=mk('linearGradient',{id:'nn-tg',gradientUnits:'userSpaceOnUse',x1:0,x2:0},mk('defs',{},over));
   mk('stop',{offset:0,'stop-color':'#D25E4C','stop-opacity':1},tg); mk('stop',{offset:1,'stop-color':'#D25E4C','stop-opacity':.35},tg);
   var main=mk('path',{fill:'none',stroke:'url(#nn-tg)','stroke-linecap':'round','stroke-linejoin':'round'},over);
-  var twigs=mk('path',{fill:'none',stroke:'#D25E4C','stroke-width':1.5,'stroke-linecap':'round','stroke-linejoin':'round'},over);
+  var twigs=mk('path',{fill:'none',stroke:'#D25E4C','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'},over);
   var dot=mk('circle',{r:5,fill:'#D25E4C'},over);
   /* her loop glyph (same as the Servicii dividers), 56 x 28 */
   var GLYPH=[[0,14],'H',8,'C',[16,14],[20,4],[29,4],'C',[37,4],[40,13],[34,20],'C',[28,26],[17,23],[21,15],'C',[25,7],[39,14],[56,14]];
@@ -145,7 +145,7 @@ function nnInit(){
     PG={o:o, tx:tx, y0:Y(hb), endY:endY, endX:endX, anchors:anchors, knots:knots, mob:mob, r:Math.max(3,m*0.15)};
     over.setAttribute('width',Math.ceil(document.documentElement.clientWidth)); over.setAttribute('height',Math.ceil(endY+40));
     over.style.width=document.documentElement.clientWidth+'px'; over.style.height=Math.ceil(endY+40)+'px';
-    twigs.setAttribute('d',tw); main.setAttribute('stroke-width',mob?2:3);
+    twigs.setAttribute('d',tw); main.setAttribute('stroke-width',3); /* one line width on the whole page */
     dot.setAttribute('cx',endX.toFixed(1)); dot.setAttribute('cy',endY.toFixed(1));
   }
   function drawPage(){
@@ -171,7 +171,7 @@ function nnInit(){
   /* each principle gets its own small tangle that pulls straight as it scrolls through view */
   var untangles=[].slice.call(document.querySelectorAll('.nn [data-untangle]')).map(function(h){
     var sv=mk('svg',{'class':'nn-untangle','aria-hidden':'true'}); h.parentNode.insertBefore(sv,h.nextSibling);
-    return {svg:sv, path:mk('path',{stroke:'#D25E4C','stroke-width':2.5},sv)};
+    return {svg:sv, path:mk('path',{stroke:'#D25E4C','stroke-width':3},sv)};
   });
   function drawUntangle(t){
     var b=t.svg.getBoundingClientRect(), W=b.width, H=b.height, vh=window.innerHeight; if(!W) return;

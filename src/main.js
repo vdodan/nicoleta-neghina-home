@@ -12,8 +12,8 @@ function nnInit(){
     U.push([r*Math.cos(t)+0.27*Math.sin(t*2.3), r*0.95*Math.sin(t*1.07)+0.2*Math.cos(t*3.1)]);
   }
 
-  /* where the empty backdrop above her head sits, in photo coordinates (0..1) */
-  var PHOTO_AR=2500/1667, ABOVE_HEAD={x0:0.22, x1:0.60, y0:0.03, y1:0.31};
+  /* the tangle sits at 2 o'clock from her face, where her gaze goes, in photo coordinates (0..1) */
+  var PHOTO_AR=2500/1667, SPOT={x0:0.50, x1:0.72, y0:0.23, y1:0.47};
 
   /* map a photo-space box to the media box, honouring object-fit:cover + object-position */
   function photoBox(W,H){
@@ -21,7 +21,7 @@ function nnInit(){
     var sw, sh;
     if(W/H>PHOTO_AR){ sw=W; sh=W/PHOTO_AR; } else { sh=H; sw=H*PHOTO_AR; }
     var ox=(W-sw)*(pos[0]||0), oy=(H-sh)*(isNaN(pos[1])?0.5:pos[1]);
-    return {x0:ox+ABOVE_HEAD.x0*sw, x1:ox+ABOVE_HEAD.x1*sw, y0:oy+ABOVE_HEAD.y0*sh, y1:oy+ABOVE_HEAD.y1*sh};
+    return {x0:ox+SPOT.x0*sw, x1:ox+SPOT.x1*sw, y0:oy+SPOT.y0*sh, y1:oy+SPOT.y1*sh};
   }
 
   function mobile(){ return window.innerWidth<768; }
@@ -34,7 +34,10 @@ function nnInit(){
     var box={x0:pb.x0+dx, x1:pb.x1+dx, y0:pb.y0+dy, y1:pb.y1+dy};
     /* keep clear of the Squarespace header on desktop, and of the screen edges */
     var top=mob?Math.max(box.y0,88):Math.max(box.y0,H*0.14);
-    var bx0=Math.max(box.x0,m), bx1=Math.min(box.x1,W-m), by0=top, by1=Math.max(box.y1,top+80);
+    /* desktop: stop short of the copy column so the tangle never touches the headline */
+    var copyLeft=hero.querySelector('.nn-hero__copy').getBoundingClientRect().left-b.left;
+    var bx0=Math.max(box.x0,m), bx1=Math.min(box.x1,W-m,mob?W:copyLeft-40), by0=top, by1=Math.max(box.y1,top+80);
+    if(bx1-bx0<80) bx0=bx1-80;
     var ux=U.map(function(u){return u[0];}), uy=U.map(function(u){return u[1];});
     var ux0=Math.min.apply(0,ux), ux1=Math.max.apply(0,ux), uy0=Math.min.apply(0,uy), uy1=Math.max.apply(0,uy);
     var s=Math.min((bx1-bx0)/(ux1-ux0),(by1-by0)/(uy1-uy0));

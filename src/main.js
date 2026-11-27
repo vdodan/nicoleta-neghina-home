@@ -89,8 +89,10 @@ function nnInit(){
      reading point, straight above it), branches into the Servicii dividers and the quote, ties a knot per
      testimonial, and ends as the underline of the booking heading. Drawn in one overlay on <body>. */
   var over=mk('svg',{'class':'nn-thread','aria-hidden':'true'});
-  over.style.cssText='position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:3';
-  document.body.appendChild(over);
+  /* Squarespace: main#page is z 9, the fixed header z 10. At z 10 and placed BEFORE the header in the DOM,
+     the thread paints over the content but under the header. */
+  over.style.cssText='position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:10';
+  document.body.insertBefore(over,document.body.firstChild);
   var tg=mk('linearGradient',{id:'nn-tg',gradientUnits:'userSpaceOnUse',x1:0,x2:0},mk('defs',{},over));
   mk('stop',{offset:0,'stop-color':'#D25E4C','stop-opacity':1},tg); mk('stop',{offset:1,'stop-color':'#D25E4C','stop-opacity':.35},tg);
   var main=mk('path',{fill:'none',stroke:'url(#nn-tg)','stroke-linecap':'round','stroke-linejoin':'round'},over);

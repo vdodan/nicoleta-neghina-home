@@ -69,12 +69,64 @@ function nnInit(){
     var span=mobile()?media.offsetHeight*0.8:hero.offsetHeight-window.innerHeight;
     var p=reduce?0:Math.min(1,Math.max(0,-r.top/Math.max(1,span)));
     draw(p);
+    extras();
     lines.forEach(function(el){
       var b=el.parentNode.getBoundingClientRect(), vh=window.innerHeight;
       var q=reduce?1:Math.min(1,Math.max(0,(vh*0.75-b.top)/Math.max(1,b.height)));
       el.style.setProperty('--p',q.toFixed(3));
     });
   }
+  /* the page thread: a looped cord (prolate cycloid) that straightens above the reading point */
+  var NS='http://www.w3.org/2000/svg';
+  function mk(tag,attrs,parent){ var el=document.createElementNS(NS,tag); for(var a in attrs) el.setAttribute(a,attrs[a]); if(parent) parent.appendChild(el); return el; }
+  function smooth(x){ return x<0?0:x>1?1:x*x*(3-2*x); }
+  var threads=[].slice.call(document.querySelectorAll('.nn [data-thread]')).map(function(el,n){
+    var sv=mk('svg',{'aria-hidden':'true'},el), id='nn-tg-'+n;
+    var g=mk('linearGradient',{id:id,gradientUnits:'userSpaceOnUse',x1:0,x2:0},mk('defs',{},sv));
+    mk('stop',{offset:0,'stop-color':'#D25E4C','stop-opacity':1},g); mk('stop',{offset:1,'stop-color':'#D25E4C','stop-opacity':.35},g);
+    var pa=mk('path',{stroke:'url(#'+id+')'},sv);
+    return {el:el,svg:sv,grad:g,path:pa};
+  });
+  function drawThread(t){
+    var w=t.el.offsetWidth, h=t.el.offsetHeight; if(!h) return;
+    var x0=w/2, r=Math.max(3,w*0.15), d=r*1.7, sw=w<40?2:3;
+    var front=window.innerHeight*0.6-t.el.getBoundingClientRect().top, ramp=Math.max(120,r*12);
+    var s='', T=h/r, dt=Math.PI/9;
+    for(var u=0;u<=T+dt;u+=dt){
+      var yb=Math.min(h,r*u), k=reduce?0:d*smooth((yb-front)/ramp);
+      var x=x0+k*Math.cos(u), y=yb-k*Math.sin(u);
+      s+=(s?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+    }
+    t.path.setAttribute('d',s); t.path.setAttribute('stroke-width',sw);
+    t.grad.setAttribute('y1',front.toFixed(0)); t.grad.setAttribute('y2',(front+ramp*1.5).toFixed(0));
+  }
+
+  /* each principle gets its own small tangle that pulls straight as it scrolls through view */
+  var untangles=[].slice.call(document.querySelectorAll('.nn [data-untangle]')).map(function(h){
+    var sv=mk('svg',{'class':'nn-untangle','aria-hidden':'true'}); h.parentNode.insertBefore(sv,h.nextSibling);
+    return {svg:sv, path:mk('path',{stroke:'#D25E4C','stroke-width':2.5},sv)};
+  });
+  function drawUntangle(t){
+    var b=t.svg.getBoundingClientRect(), W=b.width, H=b.height, vh=window.innerHeight; if(!W) return;
+    var p=reduce?1:Math.min(1,Math.max(0,(vh*0.9-b.top)/(vh*0.45)));
+    var n=6, T=Math.PI*2*n, r=(W-8)/T, d=Math.min(r*2.2,H/2-2), cy=H/2, s='';
+    for(var k=0;k<=96;k++){
+      var u=T*k/96, e=smooth(p*1.6-(k/96)*0.6), dd=d*(1-e);
+      s+=(k?'L':'M')+(4+r*u-dd*Math.sin(u)).toFixed(1)+' '+(cy+dd*Math.cos(u)).toFixed(1);
+    }
+    t.path.setAttribute('d',s);
+  }
+
+  var answer=document.querySelector('.nn-answer');
+  function extras(){
+    threads.forEach(drawThread);
+    untangles.forEach(drawUntangle);
+    if(answer){
+      var a=answer.getBoundingClientRect(), vh=window.innerHeight;
+      answer.style.setProperty('--p',Math.min(1,Math.max(0,(vh-a.top)/(vh+a.height))).toFixed(3));
+    }
+  }
+
   var ticking=false;
   function req(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ ticking=false; onScroll(); }); } }
   function relayout(){ layout(); onScroll(); }
@@ -82,4 +134,5 @@ function nnInit(){
   window.addEventListener('scroll',req,{passive:true});
   window.addEventListener('resize',relayout);
   if(!img.complete) img.addEventListener('load',relayout);
+  window.addEventListener('load',relayout);
 }

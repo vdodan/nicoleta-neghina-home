@@ -38,6 +38,7 @@ body:has(.nn){overflow-x:clip}
 .nn-label{font-size:12px; line-height:16px; letter-spacing:.14em; text-transform:uppercase; font-weight:600}
 .nn-link{font-weight:600; text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:1px}
 .nn-link:hover{text-decoration-thickness:2px}
+.nn-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 
 /* 1 · HERO: her portrait on the crimson backdrop; the tangle above her head unwinds into one line while the hero is pinned */
 .nn-hero{position:relative; height:220svh; background:var(--hero-bg); color:#fff; --hero-bg:#4a0216}
@@ -57,6 +58,10 @@ body:has(.nn){overflow-x:clip}
 
 /* the straight line that carries the page */
 .nn-line{position:absolute; left:calc(var(--m)/2); top:0; width:3px; height:100%; background:var(--coral); transform-origin:top; transform:scaleY(var(--p,0)); border-radius:2px}
+/* the page thread: looped below the reading point, straight above it; JS draws it */
+.nn-line[data-thread]{left:0; width:var(--m); background:none; transform:none; border-radius:0; z-index:1; pointer-events:none}
+.nn-line[data-thread] svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
+.nn-line[data-thread] path, .nn-untangle path{fill:none; stroke-linecap:round; stroke-linejoin:round}
 
 /* 2 · NODURILE */
 .nn-knots{position:relative; background:var(--cream); color:var(--burg); padding:var(--s8) 0 0}
@@ -67,11 +72,15 @@ body:has(.nn){overflow-x:clip}
 .nn-knots__list li::before{counter-increment:k; content:counter(k,decimal-leading-zero); font-weight:700; font-size:14px; color:var(--coral); padding-top:2px}
 .nn-closer{margin-top:var(--s8); background:#222 url(https://images.squarespace-cdn.com/content/v1/628f1bb9d8d7d806d63d66e2/8d3022d4-c1fb-4989-b96d-23577c8364b9/SpaghettiBrainWide_WhiteContinuation.jpg?format=2500w) left bottom/auto 100% no-repeat; color:#fff; min-height:72svh; display:flex; align-items:center}
 .nn-closer p{grid-column:6/-1; font-size:clamp(24px,2.3vw,34px); line-height:1.35; font-weight:600}
-.nn-answer{padding:var(--s8) 0; background:#fff} /* white, continuing the spaghetti-head drawing above */
-.nn-answer .nn-h2{grid-column:1/10}
-.nn-answer__grid{margin-top:var(--s6); display:grid; grid-template-columns:repeat(4,1fr); column-gap:var(--g)}
-.nn-answer__grid h3{font-size:17px; line-height:28px; font-weight:700; color:var(--burg)}
-.nn-answer__grid p{margin-top:var(--s1); font-size:15px; line-height:24px; color:var(--ink)}
+.nn-answer{position:relative; overflow:hidden; padding:var(--s8) 0; background:#fff} /* white, continuing the spaghetti-head drawing above */
+/* "Ce fac" as a ghost word across the full width, drifting a little as it passes */
+.nn-answer__word{position:absolute; left:0; top:var(--s6); padding-left:var(--m); font-family:var(--display); font-size:31vw; line-height:.8; color:var(--burg); opacity:.07; white-space:nowrap; pointer-events:none; user-select:none; transform:translateX(calc((.5 - var(--p,.5)) * 8vw))}
+.nn-answer .nn-wrap{position:relative}
+.nn-answer .nn-h2{grid-column:1/10; color:var(--burg); font-size:clamp(30px,3vw,46px); line-height:1.18}
+.nn-answer__grid{grid-column:2/12; margin-top:var(--s7); display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--s7); row-gap:var(--s6)}
+.nn-answer__grid h3{font-size:clamp(22px,1.9vw,28px); line-height:1.2; font-weight:700; color:var(--burg)}
+.nn-untangle{display:block; width:min(100%,280px); height:30px; margin:var(--s1) 0 var(--s1); overflow:visible}
+.nn-answer__grid p{max-width:40ch; font-size:17px; line-height:28px; color:var(--ink)}
 
 /* 3 · SERVICII: full-width rows, not equal cards */
 .nn-serv{background:var(--burg); color:#fff; padding:var(--s8) 0}
@@ -84,8 +93,6 @@ body:has(.nn){overflow-x:clip}
 .nn-row p{color:rgba(255,255,255,.8)}
 .nn-row .nn-meta{display:block; margin-top:var(--s1); font-size:14px; line-height:24px; color:var(--mustard)}
 .nn-row .nn-link{justify-self:end; white-space:nowrap}
-.nn-row--solo h3{font-size:17px; line-height:28px}
-.nn-row--solo p{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s4)}
 
 /* 4 · DESPRE */
 .nn-about{background:var(--ink); color:#fff}
@@ -136,7 +143,7 @@ body:has(.nn){overflow-x:clip}
 
 /* tablet + mobile */
 @media (max-width:1023px){
-  .nn-answer__grid{grid-template-columns:1fr 1fr; row-gap:var(--s5)}
+  .nn-answer__grid{grid-column:1/-1; column-gap:var(--s5)}
   .nn-about__copy{padding:var(--s8) var(--m) var(--s8) var(--s5)}
 }
 @media (max-width:767px){
@@ -157,7 +164,8 @@ body:has(.nn){overflow-x:clip}
   .nn-knots__list li{grid-template-columns:44px 1fr; font-size:18px; line-height:28px}
   .nn-closer{margin-top:var(--s7); min-height:auto; padding:56vw 0 var(--s6); background-size:100% auto; background-position:left top}
   .nn-answer{padding:var(--s7) 0}
-  .nn-answer__grid{grid-template-columns:1fr}
+  .nn-answer__grid{grid-template-columns:1fr; row-gap:var(--s5); margin-top:var(--s6)}
+  .nn-answer__word{font-size:38vw; top:var(--s5)}
   .nn-serv{padding:var(--s7) 0}
   .nn-row{grid-template-columns:1fr; row-gap:var(--s2); padding:var(--s4) 0}
   .nn-row .nn-link{justify-self:start}

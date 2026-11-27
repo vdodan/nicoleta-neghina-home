@@ -82,19 +82,21 @@ body:has(.nn){overflow-x:clip}
 /* 3 · SERVICII: full-width rows, not equal cards */
 .nn-serv{background:var(--burg); color:#fff; padding:var(--s8) 0}
 .nn-serv .nn-label{color:var(--mustard); margin-bottom:var(--s5)}
-.nn-row{position:relative; display:grid; grid-template-columns:5fr 5fr 2fr; column-gap:var(--g); align-items:baseline; padding:var(--s5) 0}
+.nn-row{position:relative; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,5fr) minmax(0,2fr); column-gap:var(--g); align-items:baseline; padding:var(--s5) 0}
 /* dividers: her thread, with one loop still in it, between rows only */
-.nn-row + .nn-row::before{content:""; position:absolute; left:0; right:0; top:-20px; height:40px; pointer-events:none;
+.nn-row + .nn-row::before{content:""; position:absolute; left:var(--div-x,0px); right:0; top:-20px; height:40px; pointer-events:none;
   background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'><path d='M0 14H8C16 14 20 4 29 4C37 4 40 13 34 20C28 26 17 23 21 15C25 7 39 14 56 14' fill='none' stroke='%23D25E4C' stroke-width='1.5' stroke-linecap='round'/></svg>") left center/80px 40px no-repeat, linear-gradient(var(--coral),var(--coral)) 79px center/calc(100% - 79px) 2px no-repeat}
 .nn-row h3{font-weight:700; font-size:clamp(24px,2.2vw,32px); line-height:1.2}
 .nn-row p{color:rgba(255,255,255,.8)}
 .nn-row .nn-meta{display:block; margin-top:var(--s1); font-size:14px; line-height:24px; color:var(--mustard)}
-.nn-row .nn-link{justify-self:end; white-space:nowrap}
+.nn-row .nn-link{justify-self:end; text-align:right}
 
 /* 4 · DESPRE */
 .nn-about{background:var(--ink); color:#fff}
 .nn-about__grid{display:grid; grid-template-columns:6fr 6fr}
-.nn-about__img{min-height:100svh; background:#222 url(https://images.squarespace-cdn.com/content/v1/628f1bb9d8d7d806d63d66e2/c00a60f6-74b5-4f8d-92bb-db7ec0569896/_DSC6361_redo.jpg?format=2500w) center 20%/cover; position:sticky; top:0; align-self:start; height:100svh}
+.nn-about__img{min-height:100svh; background:#222 url(https://images.squarespace-cdn.com/content/v1/628f1bb9d8d7d806d63d66e2/c00a60f6-74b5-4f8d-92bb-db7ec0569896/_DSC6361_redo.jpg?format=2500w) center bottom/contain no-repeat; /* whole photo, never cropped; her backdrop is #222 too */ position:sticky; top:0; align-self:start; height:100svh}
+.nn-about__img::before{content:""; position:absolute; z-index:1; left:calc(var(--m)/2 - 1.5px); bottom:3px; width:28px; height:28px; border:3px solid var(--coral); border-top:0; border-right:0; border-bottom-left-radius:28px}
+.nn-about__img::after{content:""; position:absolute; z-index:1; left:calc(var(--m)/2 + 22px); right:var(--m); bottom:0; height:8px; border-radius:4px; background:var(--coral); box-shadow:0 14px 22px -6px rgba(0,0,0,.55)}
 .nn-about__copy{padding:var(--s9) var(--m) var(--s8) var(--s7); max-width:780px}
 .nn-about__copy .nn-label{color:var(--mustard)}
 .nn-about__copy .nn-h2{margin-top:var(--s3)}
@@ -139,7 +141,21 @@ body:has(.nn){overflow-x:clip}
 /* tablet + mobile */
 @media (max-width:1023px){
   .nn-answer__grid{grid-column:1/-1; column-gap:var(--s5)}
-  .nn-about__copy{padding:var(--s8) var(--m) var(--s8) var(--s5)}
+  /* about: photo first, full width and square, then the text */
+  .nn-about__grid{grid-template-columns:1fr}
+  .nn-about__img{position:relative; min-height:0; height:auto; aspect-ratio:1/1; max-height:100svh}
+  /* closer: text first, the head below it, larger, its neck running on into the white section */
+  .nn-closer{--hw:150vw; min-height:auto; padding:var(--s7) 0 calc(var(--hw)*0.375 + var(--s5)); background-size:var(--hw) auto; background-position:calc(50vw - var(--hw)*0.29) bottom}
+  .nn-closer p{grid-column:1/-1}
+
+  .nn-about__copy{padding:var(--s7) var(--m) var(--s8) calc(var(--m) + 24px); max-width:none}
+}
+@media (max-width:1199px){
+  .nn-wrap{padding-left:calc(var(--m) + 24px)} /* breathing room between the thread and the copy */
+  /* servicii: title | text, link under the text; same widths on every row */
+  .nn-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr); row-gap:var(--s2); padding:var(--s6) 0}
+  .nn-row .nn-link{grid-column:2; justify-self:start}
+  .nn-row .nn-link{text-align:left}
 }
 @media (max-width:767px){
   .nn{--g:16px; font-size:16px; line-height:24px}
@@ -157,18 +173,19 @@ body:has(.nn){overflow-x:clip}
   .nn-knots{padding-top:var(--s7)}
   .nn-knots__list{margin-top:var(--s5); margin-left:0}
   .nn-knots__list li{grid-template-columns:44px 1fr; font-size:18px; line-height:28px}
-  .nn-closer{margin-top:var(--s7); min-height:auto; padding:56vw 0 var(--s6); background-size:100% auto; background-position:left top}
+  .nn-closer{--hw:250vw; margin-top:var(--s7)}
+  .nn-wrap, .nn-about__copy{padding-left:34px} /* room for the thread and its branches */
+  .nn-row{--div-x:-4px}
   .nn-answer{padding:var(--s7) 0}
   .nn-answer__grid{grid-template-columns:1fr; row-gap:var(--s5); margin-top:var(--s6)}
   .nn-answer__word{font-size:38vw; top:var(--s5)}
   .nn-testi__body{margin-top:var(--s3)}
     .nn-serv{padding:var(--s7) 0}
-  .nn-row{grid-template-columns:1fr; row-gap:var(--s2); padding:var(--s4) 0}
-  .nn-row .nn-link{justify-self:start}
+  .nn-row{grid-template-columns:minmax(0,1fr); row-gap:var(--s3); padding:var(--s7) 0}
+  .nn-row .nn-link{grid-column:1; justify-self:start}
   .nn-about__grid{grid-template-columns:1fr}
-  .nn-about__img{position:relative; min-height:0; height:110vw}
-  .nn-about__copy{padding:var(--s7) var(--m)}
-  .nn-quote{padding:var(--s8) 0}
+  .nn-about__copy{padding:var(--s7) var(--m) var(--s7) 34px}
+  .nn-quote{padding:var(--s8) 0 var(--s7)}
 }
 @media (prefers-reduced-motion:reduce){ .nn-hero{height:100svh} .nn *{transition:none!important} }
 

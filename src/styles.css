@@ -67,7 +67,7 @@ body:has(.nn){overflow-x:clip}
 .nn-knots__list li::before{counter-increment:k; content:counter(k,decimal-leading-zero); font-weight:700; font-size:14px; color:var(--coral); padding-top:2px}
 .nn-closer{margin-top:var(--s8); background:#222 url(https://images.squarespace-cdn.com/content/v1/628f1bb9d8d7d806d63d66e2/8d3022d4-c1fb-4989-b96d-23577c8364b9/SpaghettiBrainWide_WhiteContinuation.jpg?format=2500w) left bottom/auto 100% no-repeat; color:#fff; min-height:72svh; display:flex; align-items:center}
 .nn-closer p{grid-column:6/-1; font-size:clamp(24px,2.3vw,34px); line-height:1.35; font-weight:600}
-.nn-answer{padding:var(--s8) 0}
+.nn-answer{padding:var(--s8) 0; background:#fff} /* white, continuing the spaghetti-head drawing above */
 .nn-answer .nn-h2{grid-column:1/10}
 .nn-answer__grid{margin-top:var(--s6); display:grid; grid-template-columns:repeat(4,1fr); column-gap:var(--g)}
 .nn-answer__grid h3{font-size:17px; line-height:28px; font-weight:700; color:var(--burg)}

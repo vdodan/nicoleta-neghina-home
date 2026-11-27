@@ -13,3 +13,7 @@ block A snippet into the first code block on /home-2027 (Squarespace's editor au
 the end, then type the script; read the editor back before saving).
 
 Images are her originals on the Squarespace CDN. Client hub: `~/JARVIS/01-fab-squad/clients/nicoleta-neghina/`.
+
+## Gotcha: overlays on Squarespace
+
+`main#page` is z-index 9 and the fixed header z-index 10. The page-wide thread overlay is an absolute SVG inserted as the first child of `<body>` at z-index 10: it paints over the content, and the header (same z, later in the DOM) stays on top. Her theme also makes `blockquote footer` a flex row, so our footers set `display:block` explicitly.

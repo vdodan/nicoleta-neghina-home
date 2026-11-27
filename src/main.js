@@ -127,6 +127,13 @@ function nnInit(){
     }
   }
 
+  /* the quote: SUNT becomes SUNTEM once it is on screen */
+  var quote=document.querySelector('.nn-quote');
+  if(quote){
+    if(reduce||!('IntersectionObserver' in window)) quote.classList.add('is-in');
+    else { var qio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ quote.classList.add('is-in'); qio.disconnect(); } }); },{threshold:.5}); qio.observe(quote); }
+  }
+
   var ticking=false;
   function req(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ ticking=false; onScroll(); }); } }
   function relayout(){ layout(); onScroll(); }
